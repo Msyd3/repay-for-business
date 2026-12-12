@@ -428,9 +428,71 @@ function CookieNotice({ lang }: { lang: Lang }) {
   return <aside data-testid="cookie-notice" className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-[620px] rounded-2xl border border-white/10 bg-[#20233c]/95 p-4 text-white shadow-2xl backdrop-blur-xl sm:p-5" dir={lang === 'ar' ? 'rtl' : 'ltr'}><div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between"><p className="text-sm leading-6 text-white/75">{t.cookieNotice}</p><button data-testid="button-cookie-accept" type="button" onClick={dismiss} className="shrink-0 rounded-full bg-[#008CFF] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0074D4]">{t.cookieAccept}</button></div></aside>;
 }
 
+function LandingHero({ lang, setLang }: { lang: Lang; setLang: (lang: Lang) => void }) {
+  const ar = lang === 'ar';
+  const mascots = [
+    {kind:'blue',x:'8%',y:'24%',w:'clamp(48px,7vw,106px)',tilt:'-15deg'},
+    {kind:'mint',x:'83%',y:'17%',w:'clamp(44px,7vw,100px)',tilt:'12deg'},
+    {kind:'purple',x:'20%',y:'76%',w:'clamp(50px,8vw,112px)',tilt:'-8deg'},
+    {kind:'blue',x:'78%',y:'77%',w:'clamp(56px,9vw,128px)',tilt:'14deg'},
+    {kind:'charcoal',x:'43%',y:'12%',w:'clamp(26px,3vw,45px)',tilt:'-12deg'},
+    {kind:'mint',x:'6%',y:'83%',w:'clamp(32px,4vw,60px)',tilt:'9deg'},
+    {kind:'purple',x:'92%',y:'66%',w:'clamp(28px,4vw,55px)',tilt:'-9deg'},
+  ] as const;
+  return <section className="relative isolate flex min-h-[760px] items-center justify-center overflow-hidden bg-white px-6 py-32 text-center text-black sm:min-h-[880px]">
+    <header className="absolute inset-x-0 top-0 z-20 mx-auto flex max-w-[1440px] items-center justify-between px-6 py-6 sm:px-12" dir="ltr">
+      <Logo />
+      <button data-testid="button-language-toggle" onClick={() => setLang(ar?'en':'ar')} className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-black hover:bg-black/5">{ar?'EN':'عربي'}</button>
+    </header>
+    <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      {mascots.map((m,i)=><div key={i} className="absolute" style={{left:m.x,top:m.y,width:m.w,transform:'rotate('+m.tilt+')'}}><div className="relative aspect-square"><Remoji kind={m.kind} placement="landing" /></div></div>)}
+    </div>
+    <div className="relative mx-auto w-full max-w-[1100px]">
+      <h1 className="text-[clamp(2.4rem,6.3vw,5.75rem)] font-black leading-[1.12] tracking-[-.035em]">{ar?'محفظة رقمية لك،':'A digital wallet for you,'}<br/><span className="bg-gradient-to-r from-[#008CFF] to-[#3656F5] bg-clip-text text-transparent">{ar?'ولـوكيل الذكاء الاصطناعي.':'and your AI agent.'}</span></h1>
+      <p className="mx-auto mt-6 max-w-[850px] text-[clamp(1.05rem,2.2vw,1.75rem)] font-medium leading-relaxed text-[#4D4D4D]">{ar?'يتصفح، يختار، يذكّرك، ويدفع عنك بموافقتك':'Browses, chooses, reminds you, and pays on your behalf with your approval.'}</p>
+      <a href="https://wa.me/966545850018" className="mt-8 inline-flex min-h-[54px] items-center justify-center rounded-full bg-[#008CFF] px-10 text-lg font-bold text-white transition-colors hover:bg-[#0074D4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008CFF]">{ar?'ابدأ الآن':'Start now'}</a>
+    </div>
+  </section>;
+}
+
+function LandingSecurity({ lang }: { lang: Lang }) {
+  const ar=lang==='ar';
+  const emoji=(symbol:string)=><span aria-hidden="true" className="inline-block align-baseline" style={{fontFamily:'Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif'}}>{symbol}</span>;
+  return <section id="experience" className="bg-[#F6F6F6] px-6 py-20 text-center text-black sm:px-12 sm:py-28 lg:py-36">
+    <p className="mx-auto max-w-[1240px] text-[clamp(1.45rem,3.2vw,3rem)] font-black leading-[1.5]">{ar?<>{'معيار جديد لأمان مدفوعات الذكاء الاصطناعي. مع ري باي، يستطيع وكيل الذكاء الاصطناعي الدفع نيابةً عنك دون الوصول إلى بيانات بطاقاتك الفعلية '}{emoji('💳')}{'، مع التحقق الأمني '}{emoji('🔒')}{' وموافقتك على كل عملية شراء. يستخدم الكثيرون الذكاء الاصطناعي للبحث عن المنتجات '}{emoji('🛍️')}{' ومقارنة الخيارات واتخاذ قرارات الشراء. مع ري باي، نأخذ هذه التجربة خطوة أبعد، من البحث والتصفح إلى إتمام الشراء '}{emoji('🛒')}{'، ونمكّن وكلاء الذكاء الاصطناعي من الدفع عبر أنظمة الدفع الحالية لدى المتاجر '}{emoji('🏪')}{'.'}</>:<>{'A new standard for AI payment security. With RePay, your AI agent can pay on your behalf without accessing your actual card details '}{emoji('💳')}{', with security verification '}{emoji('🔒')}{' and your approval for every purchase. Many people use AI to discover products '}{emoji('🛍️')}{', compare options and make purchase decisions. RePay takes that experience further, from browsing to completing purchases '}{emoji('🛒')}{', enabling AI agents to pay through merchants’ existing payment systems '}{emoji('🏪')}{'.'}</>}</p>
+  </section>;
+}
+
+function LandingFeatures({ lang }: { lang: Lang }) {
+  const ar=lang==='ar';
+  const cards=ar?[
+    ['بدون مشاركة معلومات مالية','بياناتك الفعلية تبقى عندك'],
+    ['من التصفح إلى إتمام الشراء','تصفح، اختيار، شراء'],
+    ['محادثة واحدة، وخيارات لا تنتهي','ابحث، قارن، اشتر'],
+    ['يتابع معاك ويذكرك','تذكيرات ومتابعة'],
+  ]:[
+    ['Without sharing financial details','Your actual details stay yours'],
+    ['From browsing to purchase','Browse, choose, pay'],
+    ['One conversation, endless options','Search, compare, buy'],
+    ['Follows up and reminds you','Reminders and follow-ups'],
+  ];
+  return <section id="features" className="bg-[#F6F6F6] px-5 pb-24 pt-16 text-black sm:px-10 sm:pb-32">
+    <div className="mx-auto max-w-[1312px]">
+      <h2 className="mx-auto mb-12 max-w-[900px] text-center text-[clamp(2.2rem,5vw,4.5rem)] font-black leading-[1.15] sm:mb-16">{ar?'مصمم لك وللذكاء الاصطناعي':'Designed for you and your AI.'}</h2>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-6">
+        {cards.map(([title,sub],i)=><article key={title} className={`min-h-[220px] rounded-[32px] border border-black/[.025] bg-white p-7 shadow-[0_2px_4px_rgba(0,0,0,.025)] sm:min-h-[350px] sm:rounded-[42px] sm:p-10 ${i===0||i===3?'md:col-span-5':'md:col-span-7'}`}>
+          <h3 className="text-[clamp(1.65rem,3vw,2.5rem)] font-bold leading-tight">{title}</h3>
+          <p className="mt-3 text-[clamp(1rem,1.65vw,1.4rem)] font-medium leading-relaxed text-[#777777]">{sub}</p>
+        </article>)}
+        <article className="rounded-[32px] border border-black/[.025] bg-white p-8 text-center md:col-span-12 sm:rounded-[42px] sm:p-12"><h3 className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold">{ar?'بدون تفاصيل امن ولا يدفع إلا بموافقتك':'No security details shared. No payment without your approval.'}</h3></article>
+      </div>
+    </div>
+  </section>;
+}
+
 function Home() {
-  const [lang, setLang] = useState<Lang>('ar'); const [demo, setDemo] = useState(false);
-  return <main lang={lang} className="noise" dir={lang === 'ar' ? 'rtl' : 'ltr'}><Hero lang={lang} setLang={setLang} onDemo={() => setDemo(true)} /><WhatsAppSection lang={lang} /><Features lang={lang} /><AgentWalletSection lang={lang} /><FAQ lang={lang} /><Footer lang={lang} />{demo && <DemoModal lang={lang} close={() => setDemo(false)} />}<CookieNotice lang={lang} /></main>;
+  const [lang, setLang] = useState<Lang>('ar');
+  return <main lang={lang} className="repay-landing" dir={lang==='ar'?'rtl':'ltr'}><style>{'.repay-landing .remoji-landing{width:100%;inset:0}.repay-landing #experience p span{font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif!important}@media(max-width:640px){.repay-landing .remoji-landing{opacity:.8}}'}</style><LandingHero lang={lang} setLang={setLang}/><LandingSecurity lang={lang}/><LandingFeatures lang={lang}/><FAQ lang={lang}/><Footer lang={lang}/><CookieNotice lang={lang}/></main>;
 }
 
 function Router() {
