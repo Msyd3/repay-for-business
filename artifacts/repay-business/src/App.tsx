@@ -426,7 +426,7 @@ function LandingHero({ lang, setLang }: { lang: Lang; setLang: (lang: Lang) => v
       {mascots.map((m,i)=><div key={i} className="absolute" style={{left:m.x,top:m.y,width:m.w,transform:'rotate('+m.tilt+')'}}><div className="relative aspect-square"><Remoji kind={m.kind} placement="landing" /></div></div>)}
     </div>
     <div className="relative mx-auto w-full max-w-[1100px]">
-      <h1 className="text-[clamp(2.4rem,6.3vw,5.75rem)] font-black leading-[1.12] tracking-[-.035em]">{ar?'محفظة رقمية لك،':'A digital wallet for you,'}<br/><span className="bg-gradient-to-r from-[#008CFF] to-[#3656F5] bg-clip-text text-transparent">{ar?'ولـوكيل الذكاء الاصطناعي.':'and your AI agent.'}</span></h1>
+      <h1 className="text-[clamp(2.4rem,6.3vw,5.75rem)] font-black leading-[1.12] tracking-[-.035em]">{ar?'محفظة رقمية لك،':<strong className="hero-english-line">A digital wallet for you,</strong>}<br/><span className="bg-gradient-to-r from-[#008CFF] to-[#3656F5] bg-clip-text text-transparent">{ar?'ولـوكيل الذكاء الاصطناعي.':'and your AI agent.'}</span></h1>
       <p className="mx-auto mt-6 max-w-[850px] text-[clamp(1.05rem,2.2vw,1.75rem)] font-medium leading-relaxed text-[#4D4D4D]">{ar?'يتصفح، يختار، يذكّرك، ويدفع عنك بموافقتك':'Browses, chooses, reminds you, and pays on your behalf with your approval.'}</p>
       <a href={WALLET_URL} aria-label={ar?'ابدأ الآن، افتح محفظة ري باي':'Start now, open RePay Wallet'} className="mt-8 inline-flex min-h-[54px] items-center justify-center rounded-full bg-[#008CFF] px-10 text-lg font-bold text-white transition-colors hover:bg-[#0074D4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008CFF]">{ar?'ابدأ الآن':'Start now'}</a>
     </div>
@@ -472,7 +472,7 @@ function Home() {
   const [lang, setLangState] = useState<Lang>(initialLanguage);
   useLayoutEffect(() => { applyDocumentLanguage(lang); }, [lang]);
   const setLang = (next: Lang) => { rememberLanguage(next); setLangState(next); };
-  return <main lang={lang} className="repay-landing" dir={lang==='ar'?'rtl':'ltr'}><style>{'.repay-landing .remoji-landing{width:100%;inset:0}.repay-landing #experience p span{font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif!important}@media(max-width:640px){.repay-landing .remoji-landing{opacity:.8}}'}</style><LandingHero lang={lang} setLang={setLang}/><LandingSecurity lang={lang}/><LandingFeatures lang={lang}/><FAQ lang={lang}/><Footer lang={lang}/></main>;
+  return <main lang={lang} className="repay-landing" dir={lang==='ar'?'rtl':'ltr'}><style>{'.repay-landing h1 .hero-english-line{display:inline-block;font-weight:inherit;white-space:nowrap;font-size:min(1em,calc((100vw - 56px) / 11.2))}.repay-landing .remoji-landing{width:100%;inset:0}.repay-landing #experience p span{font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif!important}@media(max-width:640px){.repay-landing .remoji-landing{opacity:.8}}'}</style><LandingHero lang={lang} setLang={setLang}/><LandingSecurity lang={lang}/><LandingFeatures lang={lang}/><FAQ lang={lang}/><Footer lang={lang}/></main>;
 }
 
 function Router() {
