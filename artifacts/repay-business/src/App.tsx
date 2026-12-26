@@ -82,8 +82,6 @@ const copy = {
      sending: 'جارٍ الإرسال',
      sendError: 'تعذر إرسال الطلب حالياً، حاول مرة أخرى',
      mobileError: 'أدخل رقم جوال صحيحاً يبدأ بـ 05 ويتكون من 10 أرقام',
-     cookieNotice: 'نستخدم ملفات الارتباط لتحسين تجربتك على موقع RePay',
-    cookieAccept: 'موافق',
      footer: 'الدفع المباشر، كما يجب أن يكون',
      rights: '© 2026 ري باي المالية، جميع الحقوق محفوظة',
     privacyPolicy: 'سياسة الخصوصية',
@@ -139,8 +137,6 @@ const copy = {
      sending: 'Sending',
      sendError: 'We could not send your request right now — please try again',
      mobileError: 'Enter a valid mobile number starting with 05 and containing 10 digits',
-     cookieNotice: 'We use cookies to improve your experience on the RePay website',
-    cookieAccept: 'Accept',
      footer: 'Direct payment, as it should be',
      rights: '© 2026 RePay Financials, all rights reserved',
     privacyPolicy: 'Privacy Policy',
@@ -410,33 +406,6 @@ function DemoModal({ lang, close }: { lang: Lang; close: () => void }) {
   </div>;
 }
 
-const COOKIE_NOTICE_KEY = 'repay-cookie-notice-dismissed';
-
-function CookieNotice({ lang }: { lang: Lang }) {
-  const t = copy[lang];
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    try {
-      setVisible(localStorage.getItem(COOKIE_NOTICE_KEY) !== 'true');
-    } catch {
-      setVisible(true);
-    }
-  }, []);
-
-  if (!visible) return null;
-
-  function dismiss() {
-    try {
-      localStorage.setItem(COOKIE_NOTICE_KEY, 'true');
-    } finally {
-      setVisible(false);
-    }
-  }
-
-  return <aside data-testid="cookie-notice" className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-[620px] rounded-2xl border border-white/10 bg-[#20233c]/95 p-4 text-white shadow-2xl backdrop-blur-xl sm:p-5" dir={lang === 'ar' ? 'rtl' : 'ltr'}><div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between"><p className="text-sm leading-6 text-white/75">{t.cookieNotice}</p><button data-testid="button-cookie-accept" type="button" onClick={dismiss} className="shrink-0 rounded-full bg-[#008CFF] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#0074D4]">{t.cookieAccept}</button></div></aside>;
-}
-
 function LandingHero({ lang, setLang }: { lang: Lang; setLang: (lang: Lang) => void }) {
   const ar = lang === 'ar';
   const mascots = [
@@ -503,7 +472,7 @@ function Home() {
   const [lang, setLangState] = useState<Lang>(initialLanguage);
   useLayoutEffect(() => { applyDocumentLanguage(lang); }, [lang]);
   const setLang = (next: Lang) => { rememberLanguage(next); setLangState(next); };
-  return <main lang={lang} className="repay-landing" dir={lang==='ar'?'rtl':'ltr'}><style>{'.repay-landing .remoji-landing{width:100%;inset:0}.repay-landing #experience p span{font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif!important}@media(max-width:640px){.repay-landing .remoji-landing{opacity:.8}}'}</style><LandingHero lang={lang} setLang={setLang}/><LandingSecurity lang={lang}/><LandingFeatures lang={lang}/><FAQ lang={lang}/><Footer lang={lang}/><CookieNotice lang={lang}/></main>;
+  return <main lang={lang} className="repay-landing" dir={lang==='ar'?'rtl':'ltr'}><style>{'.repay-landing .remoji-landing{width:100%;inset:0}.repay-landing #experience p span{font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif!important}@media(max-width:640px){.repay-landing .remoji-landing{opacity:.8}}'}</style><LandingHero lang={lang} setLang={setLang}/><LandingSecurity lang={lang}/><LandingFeatures lang={lang}/><FAQ lang={lang}/><Footer lang={lang}/></main>;
 }
 
 function Router() {
