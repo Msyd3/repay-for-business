@@ -106,7 +106,7 @@
     return originalFetch(input,options).then(function(r){if(measured)event('api_request',{path:u.pathname,status:r.status,duration:performance.now()-t});return r;},function(e){if(measured)event('api_request',{path:u.pathname,status:0,duration:performance.now()-t});throw e;});
   };
   window.RePayControl={
-    grantConsent:function(){storageSet('rc:'+project+':consent','yes');return start();},
+    grantConsent:function(){if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return false;storageSet('rc:'+project+':consent','yes');try{localStorage.removeItem('rc:'+project+':declined');}catch{}return start();},
     revokeConsent:revoke,
     track:function(name,props){if(['form_start','form_submit','click'].includes(name))event(name,props);},
     session:function(){return started?session:'';},
@@ -114,5 +114,5 @@
     flush:flush,
     enabled:function(){return started;}
   };
-  if(storageGet('rc:'+project+':consent')==='yes')start();
+  if(storageGet('rc:'+project+':consent')==='yes'&&storageGet('rc:'+project+':declined')!=='yes')start();
 })();
