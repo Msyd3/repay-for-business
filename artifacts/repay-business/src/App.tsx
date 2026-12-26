@@ -1,6 +1,6 @@
 import { Remoji } from '@/components/remoji';
 import { RiOpenaiFill, RiGrokAiFill } from 'react-icons/ri';
-import { type ChangeEvent, type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, type FormEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -13,6 +13,7 @@ import {
 import repayLogo from '@assets/image_1788211428352.png';
 import { SiWhatsapp, SiClaude, SiGooglegemini, SiDeepseek, SiPerplexity } from 'react-icons/si';
 import whatsappPhone from '@assets/Group 272.png';
+import { type Lang, initialLanguage, rememberLanguage, applyDocumentLanguage } from './landing-language';
 
 const queryClient = new QueryClient();
 
@@ -26,7 +27,10 @@ function apiEndpoint(path: string): string {
   return `${configuredBaseUrl.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
 }
 
-type Lang = 'ar' | 'en';
+const WALLET_URL = 'https://wallet.repay.sa/';
+const PRIVACY_URL = 'https://wallet.repay.sa/legal/privacy.pdf';
+const TERMS_URL = 'https://wallet.repay.sa/legal/terms.pdf';
+const CONTACT_URL = 'mailto:hi@repay.sa';
 const copy = {
   ar: {
     nav: ['حلول الدفع', 'كيف تعمل', 'المزايا', 'الأسئلة الشائعة'],
@@ -83,6 +87,7 @@ const copy = {
      footer: 'الدفع المباشر، كما يجب أن يكون',
      rights: '© 2026 ري باي المالية، جميع الحقوق محفوظة',
     privacyPolicy: 'سياسة الخصوصية',
+    termsConditions: 'الشروط والأحكام',
   },
   en: {
     nav: ['Why RePay', 'How it works', 'Features', 'FAQ'],
@@ -139,6 +144,7 @@ const copy = {
      footer: 'Direct payment, as it should be',
      rights: '© 2026 RePay Financials, all rights reserved',
     privacyPolicy: 'Privacy Policy',
+    termsConditions: 'Terms & Conditions',
   },
 } as const;
 
@@ -216,7 +222,7 @@ function Hero({ lang, setLang, onDemo }: { lang: Lang; setLang: (lang: Lang) => 
         <h1 ref={titleRef} className="hero-title display-font mx-auto max-w-[650px] text-[clamp(3.5rem,8vw,7.7rem)] font-semibold leading-[.95] tracking-[-.075em] text-white">{t.hero}</h1>
         <div className="reveal reveal-1 mx-auto mt-8 w-full"><FittedDescription className="!mt-0 !text-white">{t.heroSub}</FittedDescription></div>
         <div className="reveal reveal-2 mt-9 flex justify-center">
-          <a href="https://wa.me/966545850018" aria-label={lang === 'ar' ? 'تواصل مع RePay على واتساب' : 'Contact RePay on WhatsApp'} className="inline-flex h-[48px] items-center justify-center rounded-full border border-white/15 bg-[#30344f] px-9 text-base font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#3b405e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{lang === 'ar' ? 'ابدأ الآن' : 'Start now'}</a>
+          <a href={WALLET_URL} aria-label={lang === 'ar' ? 'ابدأ الآن، افتح محفظة ري باي' : 'Start now, open RePay Wallet'} className="inline-flex h-[48px] items-center justify-center rounded-full border border-white/15 bg-[#30344f] px-9 text-base font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#3b405e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{lang === 'ar' ? 'ابدأ الآن' : 'Start now'}</a>
         </div>
 
       </div>
@@ -317,12 +323,15 @@ function FAQ({ lang }: { lang: Lang }) {
 
 function Footer({ lang }: { lang: Lang }) {
   const t = copy[lang];
-  return <footer className="bg-[#20233c] px-5 py-8 lg:px-8" dir="ltr" style={{ fontFamily: "'Rubik', sans-serif" }}>
-    <div className="mx-auto flex max-w-[1240px] items-start justify-between gap-6 text-xs font-normal leading-6 text-white/60">
-      <p>© 2026 RePay Financials</p>
-      <div className="flex shrink-0 flex-col items-end gap-1">
-        <a href={`${import.meta.env.BASE_URL}privacy-policy/document.pdf`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">{t.privacyPolicy}</a>
-      </div>
+  const linkClass = "inline-flex min-h-11 items-center transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  return <footer className="bg-[#20233c] px-5 py-8 lg:px-8" dir={lang === 'ar' ? 'rtl' : 'ltr'} style={{ fontFamily: "'Rubik', sans-serif" }}>
+    <div className="mx-auto flex max-w-[1240px] flex-col gap-3 text-xs font-normal leading-6 text-white/60 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <p>{t.rights}</p>
+      <nav aria-label={lang === 'ar' ? 'روابط التذييل' : 'Footer links'} className="flex flex-wrap items-center gap-x-5 gap-y-0">
+        <a href={PRIVACY_URL} hrefLang="ar" type="application/pdf" target="_blank" rel="noopener noreferrer" className={linkClass}>{t.privacyPolicy}</a>
+        <a href={TERMS_URL} hrefLang="ar" type="application/pdf" target="_blank" rel="noopener noreferrer" className={linkClass}>{t.termsConditions}</a>
+        <a href={CONTACT_URL} className={linkClass}>{t.talk}</a>
+      </nav>
     </div>
   </footer>;
 }
@@ -450,7 +459,7 @@ function LandingHero({ lang, setLang }: { lang: Lang; setLang: (lang: Lang) => v
     <div className="relative mx-auto w-full max-w-[1100px]">
       <h1 className="text-[clamp(2.4rem,6.3vw,5.75rem)] font-black leading-[1.12] tracking-[-.035em]">{ar?'محفظة رقمية لك،':'A digital wallet for you,'}<br/><span className="bg-gradient-to-r from-[#008CFF] to-[#3656F5] bg-clip-text text-transparent">{ar?'ولـوكيل الذكاء الاصطناعي.':'and your AI agent.'}</span></h1>
       <p className="mx-auto mt-6 max-w-[850px] text-[clamp(1.05rem,2.2vw,1.75rem)] font-medium leading-relaxed text-[#4D4D4D]">{ar?'يتصفح، يختار، يذكّرك، ويدفع عنك بموافقتك':'Browses, chooses, reminds you, and pays on your behalf with your approval.'}</p>
-      <a href="https://wa.me/966545850018" className="mt-8 inline-flex min-h-[54px] items-center justify-center rounded-full bg-[#008CFF] px-10 text-lg font-bold text-white transition-colors hover:bg-[#0074D4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008CFF]">{ar?'ابدأ الآن':'Start now'}</a>
+      <a href={WALLET_URL} aria-label={ar?'ابدأ الآن، افتح محفظة ري باي':'Start now, open RePay Wallet'} className="mt-8 inline-flex min-h-[54px] items-center justify-center rounded-full bg-[#008CFF] px-10 text-lg font-bold text-white transition-colors hover:bg-[#0074D4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008CFF]">{ar?'ابدأ الآن':'Start now'}</a>
     </div>
   </section>;
 }
@@ -491,7 +500,9 @@ function LandingFeatures({ lang }: { lang: Lang }) {
 }
 
 function Home() {
-  const [lang, setLang] = useState<Lang>('ar');
+  const [lang, setLangState] = useState<Lang>(initialLanguage);
+  useLayoutEffect(() => { applyDocumentLanguage(lang); }, [lang]);
+  const setLang = (next: Lang) => { rememberLanguage(next); setLangState(next); };
   return <main lang={lang} className="repay-landing" dir={lang==='ar'?'rtl':'ltr'}><style>{'.repay-landing .remoji-landing{width:100%;inset:0}.repay-landing #experience p span{font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif!important}@media(max-width:640px){.repay-landing .remoji-landing{opacity:.8}}'}</style><LandingHero lang={lang} setLang={setLang}/><LandingSecurity lang={lang}/><LandingFeatures lang={lang}/><FAQ lang={lang}/><Footer lang={lang}/><CookieNotice lang={lang}/></main>;
 }
 
