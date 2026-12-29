@@ -19,3 +19,27 @@ footer>div{display:grid;direction:ltr;grid-template-columns:minmax(0,1fr) minmax
 html[dir="rtl"] #footer-rights,html[dir="rtl"] #footer-links{direction:rtl}
 html[dir="ltr"] #footer-rights,html[dir="ltr"] #footer-links{direction:ltr}
 @media(max-width:640px){footer{padding:22px 16px;font-size:11px;line-height:1.5}footer>div{gap:8px}#footer-links{gap:0 10px}#footer-links a{min-height:var(--repay-touch)}}
+
+/* Fluid typography: interpolates across phone, tablet and desktop rather than jumping at breakpoints. */
+:root{
+ --repay-display:clamp(1.875rem,calc(.839rem + 5.18vw),5.5rem);
+ --repay-hero-copy:clamp(1rem,calc(.821rem + .893vw),1.625rem);
+ --repay-reading:clamp(1.1875rem,calc(.8125rem + 1.875vw),2.5rem);
+ --repay-wallet-title:clamp(1.75rem,calc(1.143rem + 3.036vw),3.875rem);
+ --repay-wallet-copy:clamp(1rem,calc(.875rem + .625vw),1.4375rem);
+ --repay-faq-title:clamp(1.6875rem,calc(1.098rem + 2.946vw),3.75rem);
+ --repay-faq-question:clamp(1rem,calc(.911rem + .446vw),1.3125rem);
+ --repay-faq-answer:clamp(.9375rem,calc(.866rem + .357vw),1.1875rem);
+ --repay-footer-text:clamp(.6875rem,calc(.6696rem + .0893vw),.75rem)
+}
+section h1{font-size:var(--repay-display)}
+section p{font-size:var(--repay-hero-copy)}
+#repay-experience{font-size:var(--repay-reading)}
+.wallet h2{font-size:var(--repay-wallet-title)}
+.wallet p{font-size:var(--repay-wallet-copy)}
+#faq h2{font-size:var(--repay-faq-title)}
+#faq summary{font-size:var(--repay-faq-question)}
+#faq p{font-size:var(--repay-faq-answer)}
+footer{font-size:var(--repay-footer-text)}
+.rc-consent-title{font-size:clamp(1rem,calc(.982rem + .0893vw),1.0625rem)}
+.rc-consent p{font-size:clamp(.875rem,calc(.857rem + .0893vw),.9375rem)}
