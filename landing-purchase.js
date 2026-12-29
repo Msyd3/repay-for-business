@@ -3,21 +3,21 @@ const purchaseCopy = {
  ar: {
   title:'كيف تتم عملية الشراء؟',
   paragraphs:[
-   'تمنح ري باي وكلاء الذكاء الاصطناعي وسيلة آمنة للدفع نيابةً عن المستخدمين. يضيف المستخدم بطاقته البنكية مرة واحدة، ثم يوافق على كل عملية شراء دون الحاجة إلى إعادة إدخال بيانات الدفع أو مشاركتها مع الوكيل.',
-   'قبل إتمام عملية الشراء، يراجع المستخدم تفاصيل المنتجات والمبلغ الإجمالي والبطاقة المختارة، ثم يؤكد موافقته باستخدام وسائل التحقق الأمني المتاحة.',
-   'تُوثّق كل موافقة في سجل واضح يحدد تفاصيل عملية الشراء التي فوّض المستخدم وكيل الذكاء الاصطناعي بتنفيذها.'
+   'تمنح ري باي وكلاء الذكاء الاصطناعي وسيلة آمنة للدفع نيابةً عن المستخدمين. يضيف المستخدم بطاقته البنكية مرة واحدة، ثم يوافق على كل عملية شراء دون الحاجة إلى إعادة إدخال بيانات الدفع أو مشاركتها مع الوكيل',
+   'قبل إتمام عملية الشراء، يراجع المستخدم تفاصيل المنتجات والمبلغ الإجمالي والبطاقة المختارة، ثم يؤكد موافقته باستخدام وسائل التحقق الأمني المتاحة',
+   'تُوثّق كل موافقة في سجل واضح يحدد تفاصيل عملية الشراء التي فوّض المستخدم وكيل الذكاء الاصطناعي بتنفيذها'
   ],methodsTitle:'طرق الدفع',
-  methods:[['خزنة ري باي','نعمل على تطوير حفظ بيانات الدفع بأمان بتقنيات ري باي وبالتكامل مع مزودي خدمات معتمدين.'],['بطاقات لمرة واحدة','بطاقات مخصصة لكل عملية شراء دون مشاركة بيانات البطاقة الأصلية، قيد التطوير.'],['رموز الدفع (Tokens)','رموز دفع آمنة بدلاً من بيانات البطاقة الفعلية، قيد التطوير.']],
+  methods:[['خزنة ري باي','حفظ بيانات الدفع بأمان بتقنيات ري باي وبالتكامل مع مزودي خدمات معتمدين'],['بطاقات لمرة واحدة','بطاقات مخصصة للاستخدام مرة واحدة دون مشاركة بيانات البطاقة الأصلية'],['رموز الدفع (Tokens)','رموز دفع آمنة بدلاً من بيانات البطاقة الفعلية']],
   contact:'تواصل معنا'
  },
  en: {
   title:'How does a purchase work?',
   paragraphs:[
-   'RePay gives AI agents a secure way to pay on behalf of users. Users add their payment card once, then approve each purchase without re-entering payment details or sharing them with the agent.',
-   'Before completing a purchase, the user reviews the products, total amount and selected card, then confirms their approval using the available security verification methods.',
-   'Each approval is documented in a clear record of the purchase that the user has authorized the AI agent to complete.'
+   'RePay gives AI agents a secure way to pay on behalf of users. Users add their payment card once, then approve each purchase without re-entering payment details or sharing them with the agent',
+   'Before completing a purchase, the user reviews the products, total amount and selected card, then confirms their approval using the available security verification methods',
+   'Each approval is documented in a clear record of the purchase that the user has authorized the AI agent to complete'
   ],methodsTitle:'Payment methods',
-  methods:[['RePay Vault','Developing secure credential storage with RePay technology and accredited service provider integrations.'],['Single-use cards','In development: purchase-specific cards without sharing original card details.'],['Payment tokens','In development: secure payment tokens in place of actual card details.']],
+  methods:[['RePay Vault','Secure credential storage with RePay technology and accredited service provider integrations'],['Single-use cards','Single-use cards without sharing original card details'],['Payment tokens','Secure payment tokens in place of actual card details']],
   contact:'Contact us'
  }
 };
