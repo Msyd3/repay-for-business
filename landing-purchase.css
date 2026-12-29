@@ -1,19 +1,17 @@
 .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-inline:auto}
-#hero-contact{display:inline-flex;align-items:center;justify-content:center;height:var(--repay-button-lg);padding:0 24px;line-height:1.25;font-size:16px;font-weight:700;background:#fff;border:0;color:#101114;white-space:nowrap}
-.hero-actions #wallet-cta{font-size:16px}
+#hero-contact{display:inline-flex;align-items:center;justify-content:center;line-height:1.25;font-weight:700;background:#fff;border:0;color:#101114;white-space:nowrap}
 #hero-contact:hover{background:#ededf0}
 #hero-contact:focus-visible{outline:2px solid #555;outline-offset:3px}
 /* RePay sizing tokens: compact, standard and primary actions. */
-:root{--repay-button-sm:32px;--repay-button-md:40px;--repay-button-lg:48px;--repay-touch:44px;--repay-font-sm:14px;--repay-font-lg:16px}
+:root{--repay-button-sm:32px;--repay-button-md:40px;--repay-button-lg:48px;--repay-touch:44px;--repay-font-sm:14px;--repay-font-lg:16px;--repay-hero-height:clamp(var(--repay-touch),calc(35.5px + 2.65vw),var(--repay-button-lg));--repay-hero-font:clamp(var(--repay-font-sm),calc(10px + 1.25vw),var(--repay-font-lg));--repay-hero-padding:clamp(19px,calc(10px + 2.8vw),24px)}
 .hero-actions{gap:12px}
-.hero-actions #wallet-cta,.hero-actions #hero-contact{height:var(--repay-button-lg);padding-inline:24px;font-size:var(--repay-font-lg)}
+.hero-actions #wallet-cta,.hero-actions #hero-contact{height:var(--repay-hero-height);padding-inline:var(--repay-hero-padding);font-size:var(--repay-hero-font)}
 header button{height:var(--repay-button-sm);font-size:var(--repay-font-sm);position:relative}
 header button::before{content:"";position:absolute;inset:-6px -4px}
 .rc-consent-actions button{min-height:var(--repay-button-md);font-size:var(--repay-font-sm)}
 #repay-experience p{font:inherit;color:inherit;line-height:inherit;margin:0 0 clamp(24px,3.4vw,48px);text-wrap:pretty}
 #repay-experience p:last-child{margin-bottom:0}
-@media(max-width:760px){.hero-actions{gap:10px}.hero-actions #wallet-cta,.hero-actions #hero-contact{font-size:var(--repay-font-lg);padding-inline:24px}.rc-consent-actions button{min-height:var(--repay-touch)}}
-@media(max-width:360px){.hero-actions #wallet-cta,.hero-actions #hero-contact{padding-inline:19px;font-size:15px}}
+@media(max-width:760px){.hero-actions{gap:10px}.rc-consent-actions button{min-height:var(--repay-touch)}}
 /* Physical alignment is intentional in both document directions. */
 footer>div{display:grid;direction:ltr;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px}
 #footer-rights{grid-column:1;text-align:left;justify-self:start;min-width:0;overflow-wrap:anywhere}
