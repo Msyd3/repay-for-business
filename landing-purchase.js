@@ -7,7 +7,7 @@ const purchaseCopy = {
    'قبل إتمام عملية الشراء، يراجع المستخدم تفاصيل المنتجات والمبلغ الإجمالي والبطاقة المختارة، ثم يؤكد موافقته باستخدام وسائل التحقق الأمني المتاحة',
    'تُوثّق كل موافقة في سجل واضح يحدد تفاصيل عملية الشراء التي فوّض المستخدم وكيل الذكاء الاصطناعي بتنفيذها'
   ],methodsTitle:'طرق الدفع',
-  methods:[['خزنة ري باي','حفظ بيانات الدفع بأمان بتقنيات ري باي وبالتكامل مع مزودي خدمات معتمدين'],['بطاقات لمرة واحدة','بطاقات مخصصة للاستخدام مرة واحدة دون مشاركة بيانات البطاقة الأصلية'],['رموز الدفع (Tokens)','رموز دفع آمنة بدلاً من بيانات البطاقة الفعلية']],
+  methods:['خزنة ري باي','بطاقات لمرة واحدة','رموز الدفع (Tokens)'],
   contact:'تواصل معنا'
  },
  en: {
@@ -17,7 +17,7 @@ const purchaseCopy = {
    'Before completing a purchase, the user reviews the products, total amount and selected card, then confirms their approval using the available security verification methods',
    'Each approval is documented in a clear record of the purchase that the user has authorized the AI agent to complete'
   ],methodsTitle:'Payment methods',
-  methods:[['RePay Vault','Secure credential storage with RePay technology and accredited service provider integrations'],['Single-use cards','Single-use cards without sharing original card details'],['Payment tokens','Secure payment tokens in place of actual card details']],
+  methods:['RePay Vault','Single-use cards','Payment tokens'],
   contact:'Contact us'
  }
 };
@@ -37,6 +37,6 @@ function renderPurchaseAndContact(english){
  });
  unbindPurchaseReading=followReading(document.querySelector('.purchase-copy'));
  find('methods-title').textContent=t.methodsTitle;
- document.querySelectorAll('.payment-methods article').forEach((el,index)=>{el.querySelector('h4').textContent=t.methods[index][0];el.querySelector('p').textContent=t.methods[index][1]});
+ document.querySelectorAll('.payment-methods article').forEach((el,index)=>{el.querySelector('h4').textContent=t.methods[index]});
  find('hero-contact').textContent=t.contact;
 }

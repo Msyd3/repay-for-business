@@ -11,10 +11,9 @@
 @media(prefers-reduced-motion:reduce){.purchase-copy b{transition:none}}
 #methods-title{margin:clamp(88px,10vw,144px) 0 clamp(24px,3vw,42px);font-size:clamp(29px,3.6vw,48px);font-weight:900}
 .payment-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:start}
-.payment-methods article{display:flex;flex-direction:column;align-items:flex-start;grid-column:auto;text-align:start;min-height:250px;padding:32px;margin:0;border-radius:38px;background:#fff}
-.payment-methods article svg{width:52px;height:52px;padding:12px;background:#f4f4f5;border-radius:16px;stroke:#20233c;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:35px}
+.payment-methods article{display:flex;flex-direction:column;align-items:flex-start;grid-column:auto;text-align:start;min-height:176px;padding:32px;margin:0;border-radius:38px;background:#fff}
+.payment-methods article svg{width:52px;height:52px;padding:12px;background:#f4f4f5;border-radius:16px;stroke:#20233c;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:23px}
 .payment-methods h4{margin:0;font-size:clamp(23px,2.2vw,30px);font-weight:700;line-height:1.35}
-.payment-methods article p{font-size:clamp(14px,1.25vw,17px);line-height:1.6;font-weight:400;margin:10px 0 0;max-width:100%}
 @media(max-width:760px){.hero-actions{gap:10px}.hero-actions #wallet-cta,#hero-contact{padding-inline:26px;font-size:15px}.purchase-copy p{margin-bottom:22px}.payment-methods{grid-template-columns:1fr;gap:14px}.payment-methods article{min-height:0;border-radius:28px;padding:26px}.payment-methods article svg{margin-bottom:23px}}
 
 /* Physical alignment is intentional in both document directions. */
